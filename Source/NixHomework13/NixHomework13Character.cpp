@@ -151,5 +151,10 @@ void ANixHomework13Character::DoHit()
 		return;
 	}
 
-	GetWorld()->SpawnActor<ANixIndicator>(IndicatorClass, HitResult.ImpactPoint, FRotator::ZeroRotator);
+	SpawnOnHit(HitResult.ImpactPoint);
+}
+
+void ANixHomework13Character::SpawnOnHit_Implementation(FVector Location)
+{
+	GetWorld()->SpawnActor<ANixIndicator>(IndicatorClass, Location, FRotator::ZeroRotator);
 }

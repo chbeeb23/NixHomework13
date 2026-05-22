@@ -88,6 +88,9 @@ protected:
 	UFUNCTION(BlueprintCallable, Category = "Input")
 	virtual void DoHit();
 
+	UFUNCTION(Server, Reliable)
+	void SpawnOnHit(FVector Location);
+
 protected:
 
 	/** Set up input action bindings */
