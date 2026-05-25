@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
+#include "FindSessionsCallbackProxy.h"
 #include "NixHomework13PlayerController.generated.h"
 
 class UInputMappingContext;
@@ -23,6 +24,9 @@ public:
 
 	/** Constructor */
 	ANixHomework13PlayerController();
+
+	void TryCreateSession();
+	void TryJoinSession();
 
 protected:
 
@@ -54,4 +58,16 @@ protected:
 
 	/** Returns true if the player should use UMG touch controls */
 	bool ShouldUseTouchControls() const;
+
+	UFUNCTION()
+	void OnCreateSessionCompleted(bool Successful);
+
+	UFUNCTION()
+	void OnStartSessionCompleted(bool Successful);
+
+	UFUNCTION()
+	void OnFindSessionCompleted(const TArray<FBlueprintSessionResult>& SessionResults, bool Successful);
+
+	UFUNCTION()
+	void OnJoinSessionCompleted(EBPOnJoinSessionCompleteResult Result);
 };
